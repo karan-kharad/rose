@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="rose-container">
+            <svg viewBox="0 0 400 600" class="rose-svg">
+                <defs>
+                    <!-- Gradients -->
+                    <linearGradient id="stem-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" style="stop-color:#004d40; stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#2e7d32; stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#00332c; stop-opacity:1" />
+                    </linearGradient>
+
+                    <linearGradient id="leaf-gradient" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#2e7d32; stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#00251a; stop-opacity:1" />
+                    </linearGradient>
+
+                    <linearGradient id="petal-light" x1="0%" y1="0%" x2="0%" y2="100%">
+                        <stop offset="0%" style="stop-color:#ffccbc; stop-opacity:1" />
+                        <stop offset="50%" style="stop-color:#f48fb1; stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#ad1457; stop-opacity:1" />
+                    </linearGradient>
+
+                    <linearGradient id="petal-mid" x1="10%" y1="0%" x2="90%" y2="100%">
+                        <stop offset="0%" style="stop-color:#f8bbd0; stop-opacity:1" />
+                        <stop offset="60%" style="stop-color:#e91e63; stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#880e4f; stop-opacity:1" />
+                    </linearGradient>
+
+                    <radialGradient id="petal-dark" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+                        <stop offset="0%" style="stop-color:#d81b60; stop-opacity:1" />
+                        <stop offset="100%" style="stop-color:#4a148c; stop-opacity:1" />
+                    </radialGradient>
+
+                    <filter id="soft-glow" height="200%">
+                        <feGaussianBlur in="SourceAlpha" stdDeviation="3" result="blur" />
+                        <feOffset in="blur" dx="0" dy="2" result="offsetBlur" />
+                        <feFlood flood-color="#4a148c" flood-opacity="0.3" result="offsetColor" />
+                        <feComposite in="offsetColor" in2="offsetBlur" operator="in" result="offsetBlur" />
+                        <feMerge>
+                            <feMergeNode in="offsetBlur" />
+                            <feMergeNode in="SourceGraphic" />
+                        </feMerge>
+                    </filter>
+                </defs>
+
+                <!-- STEM -->
+                <g id="stem-group">
+                    <path class="stem" d="M200 600 Q 210 500 200 400 Q 190 350 200 300" stroke="url(#stem-gradient)"
+                        stroke-width="12" fill="none" stroke-linecap="round" />
+                    <path class="leaf left" d="M200 500 Q 150 480 120 520 Q 110 560 160 550 Q 190 540 200 500 Z"
+                        fill="url(#leaf-gradient)" filter="url(#soft-glow)" />
+                    <path class="leaf right" d="M200 450 Q 260 430 290 470 Q 300 510 250 500 Q 210 490 200 450 Z"
+                        fill="url(#leaf-gradient)" filter="url(#soft-glow)" />
+                </g>
+
+                <!-- OPEN ROSE HEAD -->
+                <g id="rose-head" transform="translate(200, 250)">
+
+                    <!-- Back Layer (Wide Spread) -->
+                    <!-- Widened X coords from -60/60 to -110/110 -->
+                    <path class="petal back"
+                        d="M-80 -20 C -120 0 -110 80 0 90 C 110 80 120 0 80 -20 C 40 -50 -40 -50 -80 -20"
+                        fill="url(#petal-mid)" filter="url(#soft-glow)" />
+
+                    <!-- Outer Petals (Wide Dish) -->
+                    <!-- Flatter top curves -->
+                    <path class="petal outer-left" d="M0 90 C -80 90 -110 30 -90 -20 C -70 -50 -30 0 -10 20" fill="none"
+                        stroke="url(#petal-light)" stroke-width="2" />
+                    <path class="petal outer-left-fill" d="M0 90 C -80 90 -110 30 -90 -20 C -50 10 0 50 0 90"
+                        fill="url(#petal-light)" filter="url(#soft-glow)" />
+
+                    <path class="petal outer-right-fill" d="M0 90 C 80 90 110 30 90 -20 C 50 10 0 50 0 90"
+                        fill="url(#petal-light)" filter="url(#soft-glow)" />
+
+                    <!-- Extra Mid Layer for fullness -->
+                    <path class="petal mid-2"
+                        d="M-60 10 C -90 -10 -50 -60 0 -50 C 50 -60 90 -10 60 10 C 30 40 -30 40 -60 10"
+                        fill="url(#petal-mid)" opacity="0.8" />
+
+
+                    <!-- Mid Layers (Curled Open) -->
+                    <g class="petal mid">
+                        <path d="M-70 -10 Q 0 60 70 -10 Q 60 -50 0 -30 Q -60 -50 -70 -10" fill="url(#petal-mid)"
+                            filter="url(#soft-glow)" />
+                        <!-- Rim highlight -->
+                        <path d="M-70 -10 Q 0 60 70 -10" stroke="#ffccbc" stroke-width="3" fill="none" opacity="0.7" />
+                    </g>
+
+                    <!-- Inner Cone (Visible Center) -->
+                    <g class="petal inner">
+                        <path d="M-40 -20 C -20 20 20 20 40 -20 C 20 -60 -20 -60 -40 -20" fill="url(#petal-dark)" />
+                        <!-- Spiral Lines -->
+                        <path d="M-5 -30 C 15 -30 25 -10 0 0 C -25 -10 -15 -30 -5 -30" stroke="#e91e63" stroke-width="2"
+                            fill="none" />
+                    </g>
+
+                    <!-- Center Glow -->
+                    <circle cx="0" cy="-20" r="10" fill="#f06292" filter="url(#soft-glow)" opacity="0.6" />
+
+                </g>
+            </svg>
+        </div>
+
+        <div class="text-container">
+            <p id="line1" class="hidden">I wanted to give you a rose.</p>
+            <p id="line2" class="hidden">So I made one bloom for you instead.</p>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

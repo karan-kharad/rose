@@ -1,0 +1,164 @@
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Moody 3D Render Background (Twilight Purple/Blue) */
+    background: radial-gradient(circle at center, #5c4b82 0%, #2e1f4e 100%);
+    overflow: hidden;
+    font-family: 'Playfair Display', serif;
+    color: #e1bee7;
+    /* Soft Lavender text */
+}
+
+.container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Rose SVG Container */
+.rose-container {
+    position: relative;
+    width: 400px;
+    height: 600px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: translateY(20px);
+}
+
+.rose-svg {
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+}
+
+/* ANIMATION STYLES */
+
+/* Main Bloom Animation - Soft Focus */
+@keyframes soft-bloom {
+    0% {
+        opacity: 0;
+        transform: scale(0.8) translateY(20px);
+        filter: blur(10px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+    }
+}
+
+/* Continuous Float */
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Apply Animations */
+.rose-container {
+    opacity: 0;
+    /* Handled by JS adding class */
+}
+
+.rose-container.bloom {
+    animation: soft-bloom 3s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+/* Internal parts animation */
+/* Leaves unfurl slowly */
+.leaf {
+    transform-box: fill-box;
+    transform-origin: center;
+    transform: scale(0);
+    transition: transform 3s ease 0.5s;
+}
+
+.rose-container.bloom .leaf {
+    transform: scale(1);
+    /* Add subtle sway */
+    animation: float 6s ease-in-out infinite 2s;
+}
+
+
+/* Rose Head - Layers Appear */
+.petal {
+    opacity: 0;
+    transition: opacity 2s ease;
+}
+
+.rose-container.bloom .petal {
+    opacity: 1;
+}
+
+/* Staggered appearance for depth */
+.petal.back {
+    transition-delay: 0.5s;
+}
+
+.petal.outer-left-fill,
+.petal.outer-right-fill {
+    transition-delay: 0.8s;
+}
+
+.petal.mid {
+    transition-delay: 1.1s;
+}
+
+.petal.inner {
+    transition-delay: 1.4s;
+}
+
+
+/* Text Styling */
+.text-container {
+    margin-top: 2rem;
+    text-align: center;
+    position: absolute;
+    bottom: 10%;
+    width: 100%;
+    pointer-events: none;
+}
+
+.text-container p {
+    font-size: 1.3rem;
+    font-weight: 400;
+    margin: 10px 0;
+    opacity: 0;
+    transform: translateY(10px);
+    transition: opacity 2s ease, transform 2s ease;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.text-container p.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Media Query */
+@media (max-width: 600px) {
+    .rose-container {
+        transform: scale(0.8);
+    }
+}
